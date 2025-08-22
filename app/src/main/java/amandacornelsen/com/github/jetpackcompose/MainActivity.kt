@@ -14,8 +14,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import amandacornelsen.com.github.jetpackcompose.ui.theme.JetpackComposeTheme
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,11 +30,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             JetpackComposeTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    TextoCustomizado(
-                        "Primeira função composable",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                    Inicial(Modifier.padding(innerPadding))
+                    NotificationBage(Modifier.padding(innerPadding))
                 }
             }
         }
@@ -36,7 +38,7 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     fun Inicial(modifier: Modifier = Modifier) {
-        Column (modifier = modifier.background(color= Color.Blue)) {
+        Column (modifier = modifier.background(color = Color.Blue)) {
             TextoCustomizado("Primeira função composable.")
             Row {
                 TextoCustomizado("Seja bem vindo!")
@@ -54,6 +56,25 @@ class MainActivity : ComponentActivity() {
         )
     }
 
+    @Composable
+    fun NotificationBage(modifier: Modifier = Modifier) {
+        Box(modifier = modifier.padding(16.dp), contentAlignment = Alignment.Center) {
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .clip(CircleShape)
+                    .background(color = Color.Green)
+            )
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(color = Color.Red)
+                    .align(Alignment.TopEnd)
+            )
+        }
+    }
+
     @Preview(showBackground = true)
     @Composable
     fun PreviewFuncaoInicial() {
@@ -61,4 +82,14 @@ class MainActivity : ComponentActivity() {
             Inicial()
         }
     }
+
+    @Preview(showBackground = true)
+    @Composable
+    fun PreviewNotificationBage() {
+        JetpackComposeTheme {
+            NotificationBage()
+        }
+    }
 }
+
+
